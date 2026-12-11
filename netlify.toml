@@ -1,0 +1,49 @@
+# This project is a static frontend served by an Express server (index.js),
+# not an Expo app. Netlify mis-detected Expo because of app.json, so the
+# build command is overridden here: there is nothing to compile, the files
+# in static/ are published as-is.
+[build]
+  command = "echo 'No build step required'"
+  publish = "static"
+
+# Mirror the clean routes defined in index.js
+[[redirects]]
+  from = "/a"
+  to = "/games.html"
+  status = 200
+
+[[redirects]]
+  from = "/play.html"
+  to = "/games.html"
+  status = 200
+
+[[redirects]]
+  from = "/b"
+  to = "/apps.html"
+  status = 200
+
+[[redirects]]
+  from = "/c"
+  to = "/settings.html"
+  status = 200
+
+[[redirects]]
+  from = "/d"
+  to = "/tabs.html"
+  status = 200
+
+# Mirror the /e/* asset routes from index.js
+[[redirects]]
+  from = "/e/1/*"
+  to = "https://raw.githubusercontent.com/qrs/x/fixy/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/e/2/*"
+  to = "https://raw.githubusercontent.com/3v1/V5-Assets/main/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/e/3/*"
+  to = "https://raw.githubusercontent.com/3v1/V5-Retro/master/:splat"
+  status = 200
